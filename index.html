@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>VAZADOS SAMUEL | Vídeos</title>
+<style>
+:root{--red:#ed2028;--bg:#090909;--panel:#171717;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{padding:25px 16px 20px;text-align:center;border-bottom:1px solid #292929;background:linear-gradient(180deg,#260709,#090909)}
+.logo{font-weight:900;font-size:clamp(27px,7vw,46px);letter-spacing:1px;color:#fff}
+.logo span{color:var(--red)}.tag{color:#c9c9c9;font-size:12px;letter-spacing:3px;margin-top:8px}
+main{max-width:900px;margin:auto;padding:22px 16px 50px}
+h2{font-size:18px;margin:0 0 14px}.intro{color:var(--muted);line-height:1.5;font-size:14px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden}
+.thumb{height:125px;background:linear-gradient(135deg,#3b090c,#171717);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:38px}
+.info{padding:12px}.info strong{display:block;font-size:14px;margin-bottom:8px}
+button,.upload-label{border:0;border-radius:8px;background:var(--red);color:white;padding:11px 13px;font-weight:bold;cursor:pointer;display:inline-block;text-align:center}
+button:hover,.upload-label:hover{background:#c9151d}.muted{font-size:12px;color:var(--muted);margin-top:8px}
+.admin{margin-top:28px;padding:16px;background:#141414;border:1px solid #333;border-radius:12px}
+input[type=file]{display:none}.notice{font-size:12px;color:#aaa;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#777;font-size:12px;padding:20px;border-top:1px solid #222}
+video{width:100%;max-height:70vh;background:#000}
+#viewer{display:none;margin-top:18px;background:#111;padding:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VAZADOS <span>SAMUEL</span></div>
+  <div class="tag">CENTRAL DE VÍDEOS</div>
+</header>
+<main>
+  <h2>Vídeos</h2>
+  <p class="intro">Bem-vindo! Esta página é um modelo para compartilhar vídeos publicados com autorização das pessoas que aparecem neles.</p>
+  <div class="grid" id="grid">
+    <article class="card">
+      <div class="thumb">▶</div>
+      <div class="info"><strong>Vídeo de exemplo</strong><div class="muted">Adicione seus próprios vídeos autorizados.</div></div>
+    </article>
+  </div>
+  <section id="viewer">
+    <button onclick="closeVideo()">Fechar vídeo</button>
+    <video id="player" controls playsinline></video>
+  </section>
+  <section class="admin">
+    <h2>Adicionar vídeo</h2>
+    <label class="upload-label" for="file">Escolher vídeo neste aparelho</label>
+    <input id="file" type="file" accept="video/*">
+    <p class="notice">Prévia local: o arquivo escolhido aparece apenas neste aparelho e não é enviado para a internet. Para todos acessarem, hospede os vídeos em um serviço de armazenamento/vídeo e adicione os links ao site. Publique somente conteúdo com consentimento explícito.</p>
+  </section>
+</main>
+<footer>VAZADOS SAMUEL • Conteúdo autorizado</footer>
+<script>
+const fileInput=document.getElementById('file');
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files[0]; if(!file)return;
+ const url=URL.createObjectURL(file);
+ const card=document.createElement('article');card.className='card';
+ const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='▶';
+ const info=document.createElement('div');info.className='info';
+ const title=document.createElement('strong');title.textContent=file.name;
+ const btn=document.createElement('button');btn.textContent='Assistir';btn.onclick=()=>openVideo(url);
+ info.append(title,btn);card.append(thumb,info);document.getElementById('grid').prepend(card);
+ openVideo(url);
+});
+function openVideo(url){const viewer=document.getElementById('viewer'),player=document.getElementById('player');player.src=url;viewer.style.display='block';viewer.scrollIntoView({behavior:'smooth'});}
+function closeVideo(){const p=document.getElementById('player');p.pause();p.removeAttribute('src');document.getElementById('viewer').style.display='none';}
+</script>
+</body>
+</html>
